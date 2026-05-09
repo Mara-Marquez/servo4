@@ -1,0 +1,82 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "OpenOCD Debug (ST-LINK)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/Sol_FW.elf",
+            "servertype": "openocd",
+            "serverpath": "C:/Users/edgar/Downloads/xpack-openocd-0.12.0-7-win32-x64/xpack-openocd-0.12.0-7/bin/openocd.exe",
+            "searchDir": [
+                "C:/Users/edgar/Downloads/xpack-openocd-0.12.0-7-win32-x64/xpack-openocd-0.12.0-7/scripts"
+            ],
+            "configFiles": [
+                "${workspaceFolder}/Scripts/Lab/openocd_g4.cfg"
+            ],
+            "preLaunchTask": "CMake: Build (Debug preset)",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "raw",
+            "svdFile": "",
+            "postRestartCommands": [
+                "set breakpoint auto-hw off"
+            ]
+        },
+                    {
+                "name": "STM32 Debug",
+                "type": "cortex-debug",
+                "request": "launch",
+                "servertype": "stlink",
+                "cwd": "${workspaceFolder}",
+                "executable": "${workspaceFolder}/build/Debug/servo4.elf",
+                "device": "STM32G491CET6",
+                "interface": "swd",
+                "runToEntryPoint": "main",
+                "preLaunchTask": "CMake: Build (Debug preset)"
+            },
+        {
+            "name": "Debug & Flash (ST-LINK)",
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "runEntry": "main",
+            "preLaunchTask": "CMake: Build (Debug preset)",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/servo4.elf"
+                }
+            ]
+        },
+        {
+            "name": "Live Watch Debug (ST-LINK)",
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "runEntry": "main",
+            "preLaunchTask": "CMake: Build (Debug preset)",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 4
+            },
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/Sol_FW.elf"
+                }
+            ]
+        },
+        {
+            "name": "Flash Only (ST-LINK)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-Command",
+                "& { echo 'Flashing firmware...'; Start-Process -FilePath '\"C:\\Program Files\\STMicroelectronics\\STM32Cube\\STM32CubeProgrammer\\bin\\STM32_Programmer_CLI.exe\"' -ArgumentList '-c','port=SWD','-w','\"${workspaceFolder}\\build\\Debug\\Sol_FW.elf\"','-v','-rst' -NoNewWindow -Wait }"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

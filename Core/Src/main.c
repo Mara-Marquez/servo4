@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include"ServoLib.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -56,7 +57,7 @@ static void MX_TIM1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+Servo_HandleTypeDef servo1;
 /* USER CODE END 0 */
 
 /**
@@ -90,7 +91,7 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
-
+ Servo_Init(&servo1, &htim1, TIM_CHANNEL_1);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -98,7 +99,15 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+Servo_SetAngle(&servo1, 180);
+HAL_Delay(1000);
 
+Servo_SetAngle(&servo1, 90);
+HAL_Delay(1000);
+
+
+Servo_SetAngle(&servo1, 0);
+HAL_Delay(1000);
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
